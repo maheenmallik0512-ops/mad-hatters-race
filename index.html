@@ -37,8 +37,8 @@
     height:100vh;
     min-height:100dvh;
     background:
-      linear-gradient(145deg, rgba(58,23,108,0.96), rgba(36,16,68,0.98)),
-      var(--purple);
+      linear-gradient(145deg, rgba(36,16,68,0.72), rgba(36,16,68,0.82)),
+      url('wonderland-bg.png') center / cover no-repeat;
     border-radius:0;
     overflow:hidden;
     box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
@@ -54,8 +54,9 @@
   .hidden{ display:none !important; }
 
   /* START SCREEN */
-  .eyebrow{ display:flex; align-items:center; justify-content:center; gap:10px; font-size:15px; letter-spacing:0.12em; text-transform:uppercase; color:var(--white); font-style:italic; font-weight:800; margin-bottom:16px; text-shadow:0 0 8px rgba(255,255,255,0.9), 0 0 18px rgba(244,201,93,0.8); }
-  .eyebrow-logo{ width:42px; height:42px; object-fit:contain; background:var(--white); border-radius:8px; box-shadow:0 0 14px rgba(255,255,255,0.8), 0 0 24px rgba(244,201,93,0.65); }
+  .eyebrow{ display:flex; align-items:center; justify-content:center; gap:16px; color:var(--white); margin-bottom:16px; text-shadow:0 0 8px rgba(255,255,255,0.9), 0 0 18px rgba(244,201,93,0.8); }
+  .eyebrow-title{ font-family:'Brush Script MT','Segoe Script','Lucida Handwriting',cursive; font-size:clamp(30px,5vw,58px); line-height:1; letter-spacing:0.02em; font-style:italic; font-weight:900; }
+  .eyebrow-logo{ width:64px; height:64px; object-fit:contain; background:var(--white); border-radius:10px; box-shadow:0 0 16px rgba(255,255,255,0.85), 0 0 28px rgba(244,201,93,0.75); }
   h1.title{ font-size:48px; line-height:0.98; margin:0 0 14px; font-weight:900; letter-spacing:0.01em; color:#ff6840; background:linear-gradient(135deg,#e52b3f 10%,#ffb01f 90%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; text-shadow:0 0 12px rgba(244,201,93,0.35); }
   h1.title span{ background:linear-gradient(135deg,#ff4b3e 15%,#ff9f1c 85%); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .sub{ color:var(--white); font-size:15px; line-height:1.5; max-width:390px; margin:0 0 22px; }
@@ -64,7 +65,7 @@
   .rule .ico{ font-size:18px; width:22px; text-align:center; flex-shrink:0; }
   .correct-icons{ display:flex; align-items:center; justify-content:center; gap:12px; margin:0 0 20px; color:var(--white); font-size:13px; font-weight:700; }
   .correct-icons-label{ margin-right:2px; }
-  .icon-frame{ width:42px; height:42px; padding:3px; display:flex; align-items:center; justify-content:center; background:var(--white); border:2px solid var(--gold); border-radius:8px; box-shadow:0 0 12px rgba(244,201,93,0.55); }
+  .icon-frame{ width:64px; height:64px; padding:4px; display:flex; align-items:center; justify-content:center; background:var(--white); border:2px solid var(--gold); border-radius:8px; box-shadow:0 0 12px rgba(244,201,93,0.55); }
   .icon-frame img{ width:100%; height:100%; object-fit:contain; border-radius:4px; }
   .btn{
     font-family:'Space Grotesk','Inter',sans-serif;
@@ -94,8 +95,9 @@
     filter: drop-shadow(0 6px 18px rgba(0,0,0,0.4));
   }
   .target.good{ background:var(--white); border:2px solid var(--gold); padding:5px; }
-  .target.good img{ width:100%; height:100%; object-fit:contain; border-radius:10px; }
-  .target.bug{ background: linear-gradient(135deg, rgba(169,120,255,0.35), rgba(169,120,255,0.12)); border:1.5px solid rgba(169,120,255,0.75); }
+  .target.good img,.target.bug img{ width:100%; height:100%; object-fit:contain; border-radius:10px; }
+  .target.bug{ background:linear-gradient(135deg, rgba(169,120,255,0.35), rgba(169,120,255,0.12)); border:1.5px solid rgba(169,120,255,0.75); padding:5px; }
+  .target.bug img{ filter:hue-rotate(22deg) saturate(0.8); transform:rotate(4deg) scale(0.92); }
   @keyframes pop{ from{ transform: scale(0.3); opacity:0; } to{ transform: scale(1); opacity:1; } }
   @keyframes fadeOut{ to{ transform: scale(0.5); opacity:0; } }
 
@@ -141,20 +143,20 @@
 
   <!-- START -->
   <div id="startScreen" class="screen">
-    <div class="eyebrow"><img class="eyebrow-logo" src="wie-logo.png" alt="WIE logo">Women in Engineering</div>
+    <div class="eyebrow"><img class="eyebrow-logo" src="wie-logo.png" alt="WIE logo"><span class="eyebrow-title">Women in Engineering</span></div>
     <h1 class="display title">Mad Hatters<br><span>Race</span></h1>
     <p class="sub">Step into Wonderland with WIE! 🐇 Tap the WIE icon, dodge the wrong ones, and race to the highest score before time runs out. Can you beat the clock—and earn the freebie? ♠️✨</p>
     <div class="rules">
       <div class="rule"><span class="ico">✨</span> Tap CORRECT WIE icons: <b>+10 points</b></div>
-      <div class="rule"><span class="ico">🐛</span> Tap a bug by mistake: <b>−5</b></div>
-      <div class="rule"><span class="ico">🎟️</span> Score 100+ = cute freebie :)</div>
+      <div class="rule"><span class="ico">🌀</span> Tap an altered logo by mistake: <b>−5</b></div>
+      <div class="rule"><span class="ico">🎟️</span> Score 200+ = cute freebie :)</div>
     </div>
     <div class="correct-icons">
       <span class="correct-icons-label">Correct icons:</span>
       <span class="icon-frame"><img src="wie-logo.png" alt="WIE logo"></span>
       <span class="icon-frame"><img src="wie-icon.png" alt="Women in Engineering icon"></span>
     </div>
-    <button class="btn" id="startBtn">Start-45s</button>
+    <button class="btn" id="startBtn">Start-30s</button>
   </div>
 
   <!-- GAME -->
@@ -206,7 +208,6 @@
   const badgeIcon = document.getElementById('badgeIcon');
 
   const GOOD_ICONS = ['wie-logo.png','wie-icon.png'];
-  const BUG_ICON = '🐛';
   const GAME_LENGTH = 30;
   const SPAWN_MIN = 550, SPAWN_MAX = 850;
   const TARGET_LIFETIME = 1350;
@@ -220,14 +221,10 @@
     const isBug = Math.random() < 0.22;
     const el = document.createElement('button');
     el.className = 'target ' + (isBug ? 'bug' : 'good');
-    if(isBug){
-      el.textContent = BUG_ICON;
-    } else {
-      const icon = document.createElement('img');
-      icon.src = GOOD_ICONS[Math.floor(Math.random()*GOOD_ICONS.length)];
-      icon.alt = 'Correct WIE icon';
-      el.appendChild(icon);
-    }
+    const icon = document.createElement('img');
+    icon.src = isBug ? GOOD_ICONS[Math.floor(Math.random()*GOOD_ICONS.length)] : GOOD_ICONS[Math.floor(Math.random()*GOOD_ICONS.length)];
+    icon.alt = isBug ? 'Altered WIE icon' : 'Correct WIE icon';
+    el.appendChild(icon);
 
     const rect = fieldRect();
     const pad = 70;
@@ -300,7 +297,7 @@
 
     let tier;
     if(score >= 220){ tier = {icon:'🏆', msg:'Wonderland master! You barely missed a WIE icon. That reflex speed? Very engineer energy.'}; }
-    else if(score >= 100){ tier = {icon:'⚡', msg:'Amazing run — you earned the cute freebie! <b>Grab your prize at the table!</b>'}; }
+    else if(score >= 200){ tier = {icon:'⚡', msg:'Amazing run — you earned the cute freebie! <b>Grab your prize at the table!</b>'}; }
     else if(score >= 80){ tier = {icon:'🔧', msg:"Not bad for a first pass. Most people's second run beats their first — try again!"}; }
     else { tier = {icon:'🌱', msg:"Everyone starts somewhere. Give it one more shot — the bugs get easier to spot."}; }
 
