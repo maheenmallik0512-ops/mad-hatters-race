@@ -120,6 +120,20 @@
   .qr-box{ width:90px; height:90px; background:#fff; border-radius:10px; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:11px; color:#333; font-weight:600; text-align:center; padding:6px; }
 
   .footer-note{ font-size:11px; color: var(--white-dim); margin-top:4px; }
+  .join-wie-btn{
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.join-wie-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 18px rgba(244,201,93,0.7);
+}
+
+.join-wie-btn:active{
+  transform:scale(0.95);
+}
 #traces {
   z-index: 0;
 }
@@ -147,6 +161,15 @@
 .target {
   z-index: 20;
   pointer-events: auto;
+}
+/* Wonderland background for the first/start page */
+#startScreen{
+  background-image:
+    linear-gradient(rgba(26, 11, 53, 0.35), rgba(26, 11, 53, 0.35)),
+    url('wonderland-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 </style>
 </head>
@@ -177,7 +200,7 @@
       <div class="rule"><span class="ico">✨</span> Tap the WIE logo: <b>+10 points</b></div>
       <div class="rule"><span class="ico">⚠️</span> Tap the wrong WIE logo: <b>−5</b></div>
     </div>
-    <button class="btn" id="startBtn">Start-30s</button>
+    <button class="btn" id="startBtn">START</button>
   </div>
 
   <!-- GAME -->
@@ -205,7 +228,14 @@
     <div class="cta-card">
       <div class="cta-title">Keep the spark going ✨</div>
       <div class="cta-sub">Join WIE for hands-on projects, mentorship, and a community that gets it.</div>
-      <div class="qr-box">JOIN<br>WIE</div>
+      <a 
+  class="qr-box join-wie-btn" 
+  href="https://docs.google.com/forms/d/e/1FAIpQLSeFnFTK5WwaR6p9gp_VXLtuCEWIgE44S-2TVZuiRzkkcgSJ1A/viewform?usp=dialog"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  JOIN<br>WIE
+</a>
       <div class="cta-sub" style="margin-bottom:0;">Scan to sign up, or tell us your email at the table!</div>
     </div>
 
