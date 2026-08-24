@@ -63,10 +63,6 @@
   .rules{ display:flex; flex-direction:column; gap:10px; margin-bottom:18px; width:100%; max-width:390px; }
   .rule{ display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.08); border:1px solid rgba(244,201,93,0.22); padding:10px 14px; border-radius:12px; font-size:13.5px; text-align:left; color:var(--white); }
   .rule .ico{ font-size:18px; width:22px; text-align:center; flex-shrink:0; }
-  .correct-icons{ display:flex; align-items:center; justify-content:center; gap:12px; margin:0 0 20px; color:var(--white); font-size:13px; font-weight:700; }
-  .correct-icons-label{ margin-right:2px; }
-  .icon-frame{ width:64px; height:64px; padding:4px; display:flex; align-items:center; justify-content:center; background:var(--white); border:2px solid var(--gold); border-radius:8px; box-shadow:0 0 12px rgba(244,201,93,0.55); }
-  .icon-frame img{ width:100%; height:100%; object-fit:contain; border-radius:4px; }
   .btn{
     font-family:'Space Grotesk','Inter',sans-serif;
     font-weight:700; font-size:17px; letter-spacing:0.01em;
@@ -143,20 +139,33 @@
 
   <!-- START -->
   <div id="startScreen" class="screen">
+<<<<<<< HEAD
     <div class="eyebrow"><img class="eyebrow-logo" src="wie-logo.png" alt="WIE logo"><span class="eyebrow-title">Women in Engineering</span></div>
+=======
+    <div class="eyebrow"><img class="eyebrow-logo" src="wie-logo.png" alt="WIE logo">Women in Engineering</div>
+>>>>>>> 4148ea4 (Prepare Mad Hatters Race for GitHub Pages)
     <h1 class="display title">Mad Hatters<br><span>Race</span></h1>
     <p class="sub">Step into Wonderland with WIE! 🐇 Tap the WIE icon, dodge the wrong ones, and race to the highest score before time runs out. Can you beat the clock—and earn the freebie? ♠️✨</p>
     <div class="rules">
       <div class="rule"><span class="ico">✨</span> Tap CORRECT WIE icons: <b>+10 points</b></div>
+<<<<<<< HEAD
       <div class="rule"><span class="ico">🌀</span> Tap an altered logo by mistake: <b>−5</b></div>
       <div class="rule"><span class="ico">🎟️</span> Score 200+ = cute freebie :)</div>
+=======
+      <div class="rule"><span class="ico">🐛</span> Tap a bug by mistake: <b>−5</b></div>
+      <div class="rule"><span class="ico">🎟️</span> Score 100+ = cute freebie :)</div>
+>>>>>>> 4148ea4 (Prepare Mad Hatters Race for GitHub Pages)
     </div>
     <div class="correct-icons">
       <span class="correct-icons-label">Correct icons:</span>
       <span class="icon-frame"><img src="wie-logo.png" alt="WIE logo"></span>
       <span class="icon-frame"><img src="wie-icon.png" alt="Women in Engineering icon"></span>
     </div>
+<<<<<<< HEAD
     <button class="btn" id="startBtn">Start-30s</button>
+=======
+    <button class="btn" id="startBtn">Start-45s</button>
+>>>>>>> 4148ea4 (Prepare Mad Hatters Race for GitHub Pages)
   </div>
 
   <!-- GAME -->
@@ -208,6 +217,10 @@
   const badgeIcon = document.getElementById('badgeIcon');
 
   const GOOD_ICONS = ['wie-logo.png','wie-icon.png'];
+<<<<<<< HEAD
+=======
+  const BUG_ICON = '🐛';
+>>>>>>> 4148ea4 (Prepare Mad Hatters Race for GitHub Pages)
   const GAME_LENGTH = 30;
   const SPAWN_MIN = 550, SPAWN_MAX = 850;
   const TARGET_LIFETIME = 1350;
@@ -221,10 +234,21 @@
     const isBug = Math.random() < 0.22;
     const el = document.createElement('button');
     el.className = 'target ' + (isBug ? 'bug' : 'good');
+<<<<<<< HEAD
     const icon = document.createElement('img');
     icon.src = isBug ? GOOD_ICONS[Math.floor(Math.random()*GOOD_ICONS.length)] : GOOD_ICONS[Math.floor(Math.random()*GOOD_ICONS.length)];
     icon.alt = isBug ? 'Altered WIE icon' : 'Correct WIE icon';
     el.appendChild(icon);
+=======
+    if(isBug){
+      el.textContent = BUG_ICON;
+    } else {
+      const icon = document.createElement('img');
+      icon.src = GOOD_ICONS[Math.floor(Math.random()*GOOD_ICONS.length)];
+      icon.alt = 'Correct WIE icon';
+      el.appendChild(icon);
+    }
+>>>>>>> 4148ea4 (Prepare Mad Hatters Race for GitHub Pages)
 
     const rect = fieldRect();
     const pad = 70;
@@ -297,7 +321,11 @@
 
     let tier;
     if(score >= 220){ tier = {icon:'🏆', msg:'Wonderland master! You barely missed a WIE icon. That reflex speed? Very engineer energy.'}; }
+<<<<<<< HEAD
     else if(score >= 200){ tier = {icon:'⚡', msg:'Amazing run — you earned the cute freebie! <b>Grab your prize at the table!</b>'}; }
+=======
+    else if(score >= 100){ tier = {icon:'⚡', msg:'Amazing run — you earned the cute freebie! <b>Grab your prize at the table!</b>'}; }
+>>>>>>> 4148ea4 (Prepare Mad Hatters Race for GitHub Pages)
     else if(score >= 80){ tier = {icon:'🔧', msg:"Not bad for a first pass. Most people's second run beats their first — try again!"}; }
     else { tier = {icon:'🌱', msg:"Everyone starts somewhere. Give it one more shot — the bugs get easier to spot."}; }
 
