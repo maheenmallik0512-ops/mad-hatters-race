@@ -171,6 +171,58 @@
   background-position: center;
   background-repeat: no-repeat;
 }
+
+/* End screen buttons side by side */
+.end-buttons{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  width:100%;
+}
+
+.end-buttons .btn{
+  flex:1;
+  max-width:190px;
+  padding:16px 18px;
+  text-align:center;
+  white-space:nowrap;
+}
+
+/* Homepage button */
+.home-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  color:var(--white);
+  background:transparent;
+  border:1.5px solid rgba(255,255,255,0.5);
+  box-shadow:none;
+}
+
+.home-btn:hover{
+  transform:translateY(-2px);
+  background:rgba(255,255,255,0.1);
+}
+
+.home-btn:active{
+  transform:scale(0.96);
+}
+
+/* Smaller screens */
+@media (max-width:520px){
+  .end-buttons{
+    gap:8px;
+  }
+
+  .end-buttons .btn{
+    font-size:13px;
+    padding:14px 10px;
+  }
+}
+</style>
 </style>
 </head>
 <body>
@@ -239,7 +291,16 @@
       <div class="cta-sub" style="margin-bottom:0;">Scan to sign up, or tell us your email at the table!</div>
     </div>
 
-    <button class="btn" id="replayBtn">Play Again</button>
+    <div class="end-buttons">
+  <button class="btn" id="replayBtn">Play Again 🔁</button>
+
+  <a
+    href="https://wie-ice-breakers-game.vercel.app/"
+    class="btn home-btn"
+  >
+    Return Home 🏠
+  </a>
+</div>
   </div>
 
 </div>
